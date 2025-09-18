@@ -24,11 +24,11 @@ public class ContextListener implements ServletContextListener {
 
         ObjectMapper mapper = createConfiguredMapper();
 
-        File userFile = new File("C:\\Users\\User\\Desktop\\worrrk\\ThirdJRProject\\src\\main\\resources\\user.json");
+        File userFile = new File("D:\\Рабочий стол\\worrrk\\ThirdJRProject\\src\\main\\resources\\user.json");
 
         File testFile = new File("src/main/resources/tests");
 
-        File historyFile = new File("C:\\Users\\User\\Desktop\\worrrk\\ThirdJRProject\\src\\main\\resources\\history.json");
+        File historyFile = new File("D:\\Рабочий стол\\worrrk\\ThirdJRProject\\src\\main\\resources\\history.json");
 
         initServices(context, mapper, userFile, testFile, historyFile);
     }
