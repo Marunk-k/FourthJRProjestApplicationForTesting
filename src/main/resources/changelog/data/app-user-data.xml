@@ -1,0 +1,14 @@
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="101-insert-app_user-data-data" author="">
+        <sql>
+            INSERT INTO app_user (id, login, password, role_id) VALUES
+              ('00000000-0000-0000-0000-000000000001', '1', '$2a$10$iMhJ15E4OsOXS5HfNBYK5u5rKylz1xdWl6kT.enZEGFYEOAn/AOHS', '00000000-0000-0000-0000-000000000001'),
+              ('00000000-0000-0000-0000-000000000002', '2', '$2a$10$iMhJ15E4OsOXS5HfNBYK5u5rKylz1xdWl6kT.enZEGFYEOAn/AOHS', '00000000-0000-0000-0000-000000000002');
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>

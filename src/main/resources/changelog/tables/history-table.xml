@@ -1,0 +1,18 @@
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="001-create-history-table" author="">
+        <sql>
+            CREATE TABLE history (
+                                     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+             user_id UUID REFERENCES app_user(id) ON DELETE CASCADE,
+             test_id UUID REFERENCES test(id) ON DELETE SET NULL,
+             completion_date TIMESTAMP NOT NULL,
+             test_result JSONB NOT NULL
+            );
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>

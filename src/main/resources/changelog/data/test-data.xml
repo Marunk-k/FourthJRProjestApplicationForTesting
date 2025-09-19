@@ -1,0 +1,13 @@
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="101-insert-test-data" author="">
+        <sql>
+            INSERT INTO test (id, created_by, name, topic, time_limit_minutes) VALUES
+                ('00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000001', 'Тест по AVR', 'Микроконтроллеры', 2);
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>

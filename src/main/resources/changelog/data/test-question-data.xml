@@ -1,0 +1,14 @@
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="101-insert-test-question-data" author="">
+        <sql>
+            INSERT INTO test_question (id, test_id, description, answers, right_answer_indexes, type) VALUES
+               ('00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000001', 'Разрядность микропроцессора?', '["64 бита", "8 бит", "32 бита"]', '[1]', 'SINGLE'),
+               ('00000000-0000-0000-0000-000000000002', '00000000-0000-0000-0000-000000000001', 'Виды адресации', '["Прямая", "Косвенная", "Регистровая", "Непосредственная"]', '[0,1, 2,3]', 'MULTIPLE');
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,0 +1,18 @@
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="001-create-test-table" author="">
+        <sql>
+            CREATE TABLE test (
+                                  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+              created_by UUID REFERENCES app_user(id) ON DELETE CASCADE,
+              name VARCHAR(255) NOT NULL,
+              topic VARCHAR(255),
+              time_limit_minutes INTEGER NOT NULL
+            );
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>

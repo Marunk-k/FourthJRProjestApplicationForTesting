@@ -1,0 +1,16 @@
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="001-create-login-attempts-table" author="">
+        <sql>
+            CREATE TABLE login_attempts  (
+             user_id UUID PRIMARY KEY REFERENCES app_user(id) ON DELETE CASCADE,
+             count_attempts INTEGER DEFAULT 0,
+             blocked_until TIMESTAMP
+            );
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>
