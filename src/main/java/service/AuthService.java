@@ -1,7 +1,8 @@
 package service;
 
-import entity.Credentials;
-import entity.LoginAttempt;
+import dto.Credentials;
+import dto.LoginAttempt;
+import entity.Role;
 import entity.User;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -10,12 +11,12 @@ import lombok.RequiredArgsConstructor;
 import org.mindrot.jbcrypt.BCrypt;
 import util.AuthResult;
 import util.CredentialsExtractor;
-import util.Role;
 import util.Status;
 
 import java.io.IOException;
 import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 @RequiredArgsConstructor
@@ -24,6 +25,7 @@ public class AuthService {
     private final Map<String, LoginAttempt> loginAttempts = new ConcurrentHashMap<>();
     private final CredentialsExtractor credentialsExtractor;
     private final UserService userService;
+    private RoleService roleService;
 
     public AuthResult authenticate(HttpServletRequest req) {
         Credentials credentials = credentialsExtractor.extract(req);
@@ -77,7 +79,9 @@ public class AuthService {
     public boolean isAdmin(HttpServletRequest req) {
         HttpSession session = req.getSession();
         User user = (User) session.getAttribute("user");
-        Role role = user.getRole();
-        return role.equals(Role.ADMIN);
+        entity.Role role = user.getRole();
+       // Role roleAdmin = roleService.findRoleById(UUID.fromString("00000000-0000-0000-0000-000000000001"));
+
+        return role.getName().equals("ADMIN");
     }
 }

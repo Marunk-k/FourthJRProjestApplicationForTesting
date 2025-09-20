@@ -1,6 +1,5 @@
 package servlet.Test;
 
-import entity.TestResult;
 import jakarta.servlet.ServletConfig;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;

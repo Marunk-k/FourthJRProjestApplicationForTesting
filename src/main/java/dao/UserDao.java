@@ -1,10 +1,14 @@
 package dao;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
+/*import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;*/
+import entity.Test;
 import entity.User;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
+import org.hibernate.Session;
+import org.hibernate.query.Query;
+import util.HibernateSessionFactoryUtil;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -13,22 +17,24 @@ import java.util.List;
 @RequiredArgsConstructor
 public class UserDao {
 
-    private final ObjectMapper objectMapper;
+/*    private final ObjectMapper objectMapper;*/
     private final File userFile;
 
     @SneakyThrows
     public void save(User user) {
         List<User> users = findAll();
         users.add(user);
-        objectMapper.writeValue(userFile, users);
+       // objectMapper.writeValue(userFile, users);
     }
 
     @SneakyThrows
     public List<User> findAll() {
-        if (userFile.length() == 0) {
-            return new ArrayList<>();
+        try (Session session = HibernateSessionFactoryUtil.getSessionFactory().openSession()) {
+            Query<User> query = session.createQuery("FROM User", User.class);
+            return query.list();
+        } catch (Exception e) {
+            e.printStackTrace();
+            return List.of();
         }
-        return objectMapper.readValue(userFile, new TypeReference<>() {
-        });
     }
 }

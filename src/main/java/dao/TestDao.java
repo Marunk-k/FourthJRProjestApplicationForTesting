@@ -2,8 +2,12 @@ package dao;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import entity.Test;
+import entity.User;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
+import org.hibernate.Session;
+import org.hibernate.query.Query;
+import util.HibernateSessionFactoryUtil;
 
 import java.io.File;
 import java.nio.file.Files;
@@ -22,7 +26,16 @@ public class TestDao {
 
     @SneakyThrows
     public List<Test> findAll() {
-        ensureDirectoryExists();
+
+        try (Session session = HibernateSessionFactoryUtil.getSessionFactory().openSession()) {
+            Query<Test> query = session.createQuery("FROM Test", Test.class);
+            return query.list();
+        } catch (Exception e) {
+            e.printStackTrace();
+            return List.of();
+        }
+
+       /* ensureDirectoryExists();
         List<Test> tests = new ArrayList<>();
 
         try (Stream<Path> paths = Files.list(testsDirectory.toPath())) {
@@ -37,7 +50,7 @@ public class TestDao {
                         }
                     });
         }
-        return tests;
+        return tests;*/
     }
 
     @SneakyThrows

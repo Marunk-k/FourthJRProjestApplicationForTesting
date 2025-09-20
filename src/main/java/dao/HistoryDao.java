@@ -2,7 +2,7 @@ package dao;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import entity.History;
+import dto.History;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 

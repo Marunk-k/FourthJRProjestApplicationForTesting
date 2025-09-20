@@ -1,7 +1,5 @@
 package servlet;
 
-import entity.TestResult;
-import entity.User;
 import jakarta.servlet.ServletConfig;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -12,8 +10,6 @@ import service.HistoryService;
 
 
 import java.io.IOException;
-import java.util.List;
-import java.util.UUID;
 
 @WebServlet(urlPatterns = "/secure/myResults")
 public class MyResultsServlet extends HttpServlet {

@@ -3,7 +3,7 @@ package service;
 import dao.TestDao;
 import entity.Test;
 import entity.TestQuestion;
-import entity.TestResult;
+import dto.TestResult;
 import entity.User;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
@@ -140,7 +140,7 @@ public class TestService {
         List<TestQuestion> questions = extractQuestionsFromRequest(req);
         User user = getCurrentUser(req);
 
-        Test test = new Test(UUID.randomUUID(), user.getId(), testName, topic, questions, timeLimitMinutes);
+        Test test = new Test(UUID.randomUUID(), user, testName, topic, questions, timeLimitMinutes);
         testDao.save(test);
     }
 
@@ -174,15 +174,25 @@ public class TestService {
         QuestionType type = extractQuestionType(req, questionIndex);
         List<String> answers = extractAnswers(req, questionIndex);
         List<Integer> rightIndexes = extractCorrectAnswers(req, questionIndex, answers.size(), type);
-
+        Test test = extractTest(req, questionIndex);
         return new TestQuestion(
                 UUID.randomUUID(),
+                test,
                 desc,
                 answers,
                 rightIndexes,
                 type
         );
     }
+
+    private Test extractTest(HttpServletRequest req, int questionIndex) {
+        /*String typeStr = req.getParameter("questions[" + questionIndex + "].type");
+        if (typeStr == null) {
+            return QuestionType.SINGLE;
+        }*/
+        return testDao.findById(UUID.fromString("00000000-0000-0000-0000-000000000001"));
+    }
+
 
     private QuestionType extractQuestionType(HttpServletRequest req, int questionIndex) {
         String typeStr = req.getParameter("questions[" + questionIndex + "].type");

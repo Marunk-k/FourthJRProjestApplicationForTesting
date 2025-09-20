@@ -1,4 +1,4 @@
-package entity;
+package dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -12,8 +12,12 @@ import java.util.concurrent.atomic.AtomicInteger;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
+/*@Entity
+@Table(name = "ligin_attempts")*/
 public class LoginAttempt {
+
     private AtomicInteger countOfAttempts = new AtomicInteger(0);
+
     private LocalDateTime blockedUntil;
 
     public void incrementCountOfAttempts() {

@@ -1,6 +1,6 @@
 package util;
 
-import entity.Credentials;
+import dto.Credentials;
 import jakarta.servlet.http.HttpServletRequest;
 
 public class CredentialsExtractor {

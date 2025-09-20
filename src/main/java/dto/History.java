@@ -1,4 +1,4 @@
-package entity;
+package dto;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
@@ -13,6 +13,8 @@ import java.util.UUID;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
+/*@Entity
+@Table(name = "history")*/
 public class History {
     private UUID id;
     private UUID userId;

@@ -1,11 +1,10 @@
 package service;
 
 import dao.HistoryDao;
-import entity.History;
-import entity.TestResult;
+import dto.History;
+import dto.TestResult;
 import entity.User;
 import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 
 import java.time.LocalDateTime;

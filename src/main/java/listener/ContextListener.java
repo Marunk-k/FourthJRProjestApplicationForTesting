@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import dao.HistoryDao;
+import dao.RoleDao;
 import dao.TestDao;
 import dao.UserDao;
 import jakarta.servlet.ServletContext;
@@ -101,15 +102,17 @@ public class ContextListener implements ServletContextListener {
                               File historyFile) {
 
         CredentialsExtractor credentialsExtractor = new CredentialsExtractor();
-        UserDao userDao = new UserDao(mapper, userFile);
+        UserDao userDao = new UserDao(userFile);
         TestDao testDao = new TestDao(mapper, testDir);
         HistoryDao historyDao = new HistoryDao(mapper, historyFile);
+        RoleDao roleDao = new RoleDao(mapper);
 
         UserService userService = new UserService(userDao);
         AuthService authService = new AuthService(credentialsExtractor, userService);
         TestService testService = new TestService(testDao);
         HistoryService historyService = new HistoryService(historyDao, testService);
         ResultService resultService = new ResultService();
+        RoleService roleService = new RoleService(roleDao);
 
         context.setAttribute("credentialsExtractor", credentialsExtractor);
         context.setAttribute("userService", userService);
@@ -117,5 +120,6 @@ public class ContextListener implements ServletContextListener {
         context.setAttribute("testService", testService);
         context.setAttribute("historyService", historyService);
         context.setAttribute("resultService", resultService);
+        context.setAttribute("roleService", roleService);
     }
 }
