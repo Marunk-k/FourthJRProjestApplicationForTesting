@@ -4,14 +4,12 @@
                    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
                    https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
 
-    <include file="changelog/tables/role-table.xml"/>
     <include file="changelog/tables/app-user-table.xml"/>
     <include file="changelog/tables/test-table.xml"/>
     <include file="changelog/tables/test-question-table.xml"/>
     <include file="changelog/tables/history-table.xml"/>
     <include file="changelog/tables/login-attempts-table.xml"/>
 
-    <include file="changelog/data/role-data.xml"/>
     <include file="changelog/data/app-user-data.xml"/>
     <include file="changelog/data/test-data.xml"/>
     <include file="changelog/data/test-question-data.xml"/>

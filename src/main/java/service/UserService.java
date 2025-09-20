@@ -2,10 +2,10 @@ package service;
 
 import dao.UserDao;
 import dto.Credentials;
-import entity.Role;
 import entity.User;
 import lombok.RequiredArgsConstructor;
 import org.mindrot.jbcrypt.BCrypt;
+import util.Role;
 
 import java.util.List;
 import java.util.Optional;
@@ -19,7 +19,7 @@ public class UserService {
     public void save(Credentials credentials) {
         User user = User.builder()
                 .id(UUID.randomUUID())
-                .role(new Role(UUID.randomUUID(),"oo"))
+                .role(Role.USER)
                 .login(credentials.getLogin())
                 .password(credentials.getPassword())
                 .build();

@@ -49,7 +49,6 @@ public class HibernateSessionFactoryUtil {
             // Создаем метаданные из реестра сервисов
             Metadata metadata = new MetadataSources(standardRegistry)
                     .addAnnotatedClass(entity.User.class)
-                    .addAnnotatedClass(entity.Role.class)
                     .addAnnotatedClass(entity.Test.class)
                     .addAnnotatedClass(entity.TestQuestion.class)
                     .getMetadataBuilder()
