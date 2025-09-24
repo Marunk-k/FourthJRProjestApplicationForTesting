@@ -6,11 +6,11 @@
     <changeSet id="001-create-history-table" author="">
         <sql>
             CREATE TABLE history (
-                                     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+                                     id UUID PRIMARY KEY,
              user_id UUID REFERENCES app_user(id) ON DELETE CASCADE,
              test_id UUID REFERENCES test(id) ON DELETE SET NULL,
              completion_date TIMESTAMP NOT NULL,
-             test_result JSONB NOT NULL
+             test_result_id UUID REFERENCES test_result(id) ON DELETE CASCADE
             );
         </sql>
     </changeSet>

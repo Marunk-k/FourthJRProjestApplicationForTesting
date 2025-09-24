@@ -18,7 +18,7 @@ public class UserService {
 
     public void save(Credentials credentials) {
         User user = User.builder()
-                .id(UUID.randomUUID())
+               // .id(UUID.randomUUID())
                 .role(Role.USER)
                 .login(credentials.getLogin())
                 .password(credentials.getPassword())

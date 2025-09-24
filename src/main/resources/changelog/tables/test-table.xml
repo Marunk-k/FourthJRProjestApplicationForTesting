@@ -6,7 +6,7 @@
     <changeSet id="001-create-test-table" author="">
         <sql>
             CREATE TABLE test (
-                                  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+                                  id UUID PRIMARY KEY,
               created_by UUID REFERENCES app_user(id) ON DELETE CASCADE,
               name VARCHAR(255) NOT NULL,
               topic VARCHAR(255),

@@ -1,11 +1,10 @@
 package entity;
 
+import com.vladmihalcea.hibernate.type.json.JsonType;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.annotations.Type;
 import org.hibernate.annotations.UuidGenerator;
 import org.hibernate.type.SqlTypes;
 import util.QuestionType;
@@ -19,6 +18,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @Entity
 @Table(name = "test_question")
+@ToString
 public class TestQuestion {
     @Id
     @UuidGenerator
@@ -26,17 +26,19 @@ public class TestQuestion {
     private UUID id;
 
     @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "test_id")
+    @ToString.Exclude
     private Test test;
 
     @Column(nullable = false)
     private String description;
 
-    @Column(nullable = false, columnDefinition = "jsonb")
-    @JdbcTypeCode(SqlTypes.JSON)
+    @Type(JsonType.class)
+    @Column(nullable = false, columnDefinition = "jsonb", name = "answers")
     private List<String> answers;
 
     @Column(nullable = false, columnDefinition = "jsonb", name = "right_answer_indexes")
-    @JdbcTypeCode(SqlTypes.JSON)
+    @Type(JsonType.class)
     private List<Integer> rightAnswerIndexes;
 
     @Enumerated(EnumType.STRING)

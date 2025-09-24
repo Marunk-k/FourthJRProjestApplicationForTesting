@@ -6,7 +6,7 @@
     <changeSet id="001-create-test-question-table" author="">
         <sql>
             CREATE TABLE test_question (
-               id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+               id UUID PRIMARY KEY,
                 test_id UUID REFERENCES test(id) ON DELETE CASCADE,
                 description TEXT NOT NULL,
                 answers JSONB NOT NULL,

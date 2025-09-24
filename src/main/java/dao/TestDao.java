@@ -2,10 +2,12 @@ package dao;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import entity.Test;
+import entity.TestQuestion;
 import entity.User;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
 import org.hibernate.query.Query;
 import util.HibernateSessionFactoryUtil;
 
@@ -21,12 +23,8 @@ import java.util.stream.Stream;
 @RequiredArgsConstructor
 public class TestDao {
 
-    private final ObjectMapper objectMapper;
-    private final File testsDirectory;
-
     @SneakyThrows
     public List<Test> findAll() {
-
         try (Session session = HibernateSessionFactoryUtil.getSessionFactory().openSession()) {
             Query<Test> query = session.createQuery("FROM Test", Test.class);
             return query.list();
@@ -35,72 +33,63 @@ public class TestDao {
             return List.of();
         }
 
-       /* ensureDirectoryExists();
-        List<Test> tests = new ArrayList<>();
-
-        try (Stream<Path> paths = Files.list(testsDirectory.toPath())) {
-            paths.filter(path -> path.getFileName().toString().startsWith("test_"))
-                    .filter(path -> path.toString().toLowerCase().endsWith(".json"))
-                    .forEach(path -> {
-                        try {
-                            Test test = objectMapper.readValue(path.toFile(), Test.class);
-                            tests.add(test);
-                        } catch (Exception e) {
-                            e.printStackTrace();
-                        }
-                    });
-        }
-        return tests;*/
-    }
-
-    @SneakyThrows
-    private void ensureDirectoryExists() {
-        if (!testsDirectory.exists()) {
-            Files.createDirectories(testsDirectory.toPath());
-        }
     }
 
     public List<Test> findByTopic(String topic) {
-        return findAll().stream()
-                .filter(test -> test.getTopic().equals(topic))
-                .collect(Collectors.toList());
+        try (Session session = HibernateSessionFactoryUtil.getSessionFactory().openSession()) {
+            String hql = "SELECT DISTINCT t FROM Test t " +
+                    "LEFT JOIN FETCH t.questions q " +
+                    "WHERE t.topic = :topic";
+            Query<Test> query = session.createQuery(hql, Test.class);
+            query.setParameter("topic", topic);
+            return query.list();
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
     }
 
     public Test findById(UUID testId) {
-        return findAll().stream()
-                .filter(test -> test.getId().equals(testId))
-                .findAny()
-                .orElse(null);
+        try (Session session = HibernateSessionFactoryUtil.getSessionFactory().openSession()) {
+            String hql = "SELECT DISTINCT t FROM Test t " +
+                    "LEFT JOIN FETCH t.createdBy u " +
+                    "LEFT JOIN FETCH t.questions q " +
+                    "WHERE t.id = :testId";
+            Query<Test> query = session.createQuery(hql, Test.class);
+            query.setParameter("testId", testId);
+            System.out.println("fdfdfdfffdfdfd"+query.getSingleResult().getQuestions());
+            return query.getSingleResult();
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
     }
 
     @SneakyThrows
     public void save(Test test) {
-        ensureDirectoryExists();
-        File testFile = getTestFile(test.getId());
-        objectMapper.writeValue(testFile, test);
-    }
-
-    @SneakyThrows
-    public void deleteTest(UUID testId) {
-        ensureDirectoryExists();
-        File testFile = getTestFile(testId);
-
-        if (testFile.exists()) {
-            Files.delete(testFile.toPath());
+        try (Session session = HibernateSessionFactoryUtil.getSessionFactory().openSession()) {
+            Transaction tx = session.beginTransaction();
+            session.persist(test);
+            tx.commit();
         }
     }
 
     @SneakyThrows
-    public void update(Test newTest, UUID testId) {
-        ensureDirectoryExists();
-
-        if (getTestFile(testId).exists()) {
-            newTest.setId(testId);
-            save(newTest);
+    public void deleteTest(Test test) {//UUID testId) {
+        try (Session session = HibernateSessionFactoryUtil.getSessionFactory().openSession()) {
+            Transaction tx = session.beginTransaction();
+            session.remove(test);
+            tx.commit();
         }
     }
 
-    private File getTestFile(UUID testId) {
-        return new File(testsDirectory, "test_" + testId + ".json");
+    @SneakyThrows
+    public void update(Test newTest) {
+        try (Session session = HibernateSessionFactoryUtil.getSessionFactory().openSession()) {
+            Transaction tx = session.beginTransaction();
+            session.merge(newTest);
+            tx.commit();
+        }
     }
+
 }

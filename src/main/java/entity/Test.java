@@ -1,12 +1,10 @@
 package entity;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import org.hibernate.annotations.UuidGenerator;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -16,6 +14,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @Entity
 @Table(name = "test")
+@ToString
 public class Test {
     @Id
     @UuidGenerator
@@ -23,6 +22,7 @@ public class Test {
     private UUID id;
 
     @ManyToOne(fetch = FetchType.LAZY)
+    @ToString.Exclude
     @JoinColumn(name = "created_by", nullable = false)
     private User createdBy;
 
@@ -32,10 +32,12 @@ public class Test {
     @Column(nullable = false)
     private String topic;
 
-    @Column(nullable = false)
-    @OneToMany(mappedBy = "test", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<TestQuestion> questions;
+    @OneToMany(fetch = FetchType.LAZY, mappedBy = "test", cascade = CascadeType.ALL, orphanRemoval = true)
+    @ToString.Exclude
+    private List<TestQuestion> questions = new ArrayList<>();
 
     @Column(nullable = false, name = "time_limit_minutes")
     private Integer timeLimitMinutes;
+
+
 }

@@ -30,17 +30,8 @@ public class ContextListener implements ServletContextListener {
 
     @Override
     public void contextInitialized(ServletContextEvent sce) {
-        ServletContext context = sce.getServletContext();
+        initServices(sce);
 
-        ObjectMapper mapper = createConfiguredMapper();
-
-        File userFile = new File("D:\\Рабочий стол\\worrrk\\ThirdJRProject\\src\\main\\resources\\user.json");
-
-        File testFile = new File("src/main/resources/tests");
-
-        File historyFile = new File("D:\\Рабочий стол\\worrrk\\ThirdJRProject\\src\\main\\resources\\history.json");
-
-        initServices(context, mapper, userFile, testFile, historyFile);
         try {
             runLiquibaseMigrations();
         } catch (Exception e) {
@@ -87,24 +78,13 @@ public class ContextListener implements ServletContextListener {
         }
     }
 
-    private ObjectMapper createConfiguredMapper() {
-        ObjectMapper mapper = new ObjectMapper();
-        mapper.registerModule(new JavaTimeModule());
-        mapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
-        return mapper;
-    }
-
-    private void initServices(ServletContext context,
-                              ObjectMapper mapper,
-                              File userFile,
-                              File testDir,
-                              File historyFile) {
+    private void initServices(ServletContextEvent sce) {
+        ServletContext context = sce.getServletContext();
 
         CredentialsExtractor credentialsExtractor = new CredentialsExtractor();
-        UserDao userDao = new UserDao(userFile);
-        TestDao testDao = new TestDao(mapper, testDir);
-        HistoryDao historyDao = new HistoryDao(mapper, historyFile);
-
+        UserDao userDao = new UserDao();
+        TestDao testDao = new TestDao();
+        HistoryDao historyDao = new HistoryDao();
 
         UserService userService = new UserService(userDao);
         AuthService authService = new AuthService(credentialsExtractor, userService);

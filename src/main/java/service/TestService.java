@@ -3,7 +3,7 @@ package service;
 import dao.TestDao;
 import entity.Test;
 import entity.TestQuestion;
-import dto.TestResult;
+import entity.TestResult;
 import entity.User;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
@@ -44,6 +44,9 @@ public class TestService {
     public void prepareTest(HttpServletRequest req) {
         UUID testId = UUID.fromString(req.getParameter("testId"));
         Test test = testDao.findById(testId);
+        System.out.println(testId + "!!!!!!!!!!!!!!!!!!!!!!!!!!");
+        System.out.println(test.getQuestions());
+        System.out.println(test.getTopic());
         req.setAttribute("test", test);
     }
 
@@ -120,7 +123,7 @@ public class TestService {
         int score = calculateScore(totalQuestions, correctAnswers);
 
         return TestResult.builder()
-                .testId(test.getId())
+                .test(test)
                 .testName(test.getName())
                 .testTopic(test.getTopic())
                 .totalQuestions(totalQuestions)
@@ -247,7 +250,8 @@ public class TestService {
 
     public void deleteTest(HttpServletRequest req) {
         UUID testId = UUID.fromString(req.getParameter("testId"));
-        testDao.deleteTest(testId);
+        Test test = testDao.findById(testId);
+        testDao.deleteTest(test);
     }
 
     public void updateTest(HttpServletRequest req) {
@@ -259,7 +263,7 @@ public class TestService {
         Test originalTest = testDao.findById(testId);
 
         Test test = buildUpdatedTest(testId, name, topic, timeLimitMinutes, questions, originalTest);
-        testDao.update(test, testId);
+        testDao.update(test);
     }
 
     private List<TestQuestion> extractUpdatedQuestions(HttpServletRequest req) {

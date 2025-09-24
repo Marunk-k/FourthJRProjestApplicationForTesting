@@ -2,9 +2,14 @@ package dao;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import dto.History;
+import entity.History;
+import entity.Test;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
+import org.hibernate.Session;
+import org.hibernate.Transaction;
+import org.hibernate.query.Query;
+import util.HibernateSessionFactoryUtil;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -14,28 +19,39 @@ import java.util.stream.Collectors;
 
 @RequiredArgsConstructor
 public class HistoryDao {
-    private final ObjectMapper objectMapper;
-    private final File historyFile;
+
 
     @SneakyThrows
     public List<History> findAll() {
-        if (historyFile.length() == 0) {
-            return new ArrayList<>();
+        try (Session session = HibernateSessionFactoryUtil.getSessionFactory().openSession()) {
+            Query<History> query = session.createQuery("FROM History", History.class);
+            return query.list();
+        } catch (Exception e) {
+            e.printStackTrace();
+            return List.of();
         }
-        return objectMapper.readValue(historyFile, new TypeReference<>() {
-        });
     }
 
     public List<History> findByUserId(UUID userId) {
-        return findAll().stream()
-                .filter(history -> history.getUserId().equals(userId))
-                .collect(Collectors.toList());
+        try (Session session = HibernateSessionFactoryUtil.getSessionFactory().openSession()) {
+            String hql = "SELECT DISTINCT h FROM History h " +
+                    "JOIN FETCH h.user " +
+                    "WHERE h.user.id = :userId";
+            Query<History> query = session.createQuery(hql, History.class);
+            query.setParameter("userId", userId);
+            return query.list();
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
     }
 
     @SneakyThrows
     public void save(History history) {
-        List<History> histories = findAll();
-        histories.add(history);
-        objectMapper.writeValue(historyFile, histories);
+        try (Session session = HibernateSessionFactoryUtil.getSessionFactory().openSession()) {
+            Transaction tx = session.beginTransaction();
+            session.persist(history);
+            tx.commit();
+        }
     }
 }

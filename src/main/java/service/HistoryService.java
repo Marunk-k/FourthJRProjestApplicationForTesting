@@ -1,8 +1,8 @@
 package service;
 
 import dao.HistoryDao;
-import dto.History;
-import dto.TestResult;
+import entity.History;
+import entity.TestResult;
 import entity.User;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
@@ -25,20 +25,24 @@ public class HistoryService {
 
         return history.stream()
                 .map(History::getTestResult)
+                .filter(tr -> tr.getTest() != null) // Фильтруем результаты с существующими тестами
                 .collect(Collectors.toMap(
-                        TestResult::getTestId,
-                        h -> h,
-                        (h1, h2) -> h1.getScore() >= h2.getScore() ? h1 : h2
+                        testResult -> testResult.getTest().getId(), // Используем ID теста из связи
+                        testResult -> testResult,
+                        (existing, replacement) ->
+                                existing.getScore() >= replacement.getScore() ? existing : replacement
                 ))
-                .values().stream().toList();
+                .values()
+                .stream()
+                .toList();
     }
 
     public void saveResult(TestResult result, HttpServletRequest req) {
-        UUID userId = ((User)req.getSession().getAttribute("user")).getId();
+        User user = ((User)req.getSession().getAttribute("user"));
 
         History history = History.builder()
                 .id(UUID.randomUUID())
-                .userId(userId)
+                .user(user)
                 .testResult(result)
                 .completionDate(LocalDateTime.now())
                 .build();

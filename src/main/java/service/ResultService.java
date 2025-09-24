@@ -1,6 +1,6 @@
 package service;
 
-import dto.TestResult;
+import entity.TestResult;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 

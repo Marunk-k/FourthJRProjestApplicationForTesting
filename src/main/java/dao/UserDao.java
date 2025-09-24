@@ -7,6 +7,7 @@ import entity.User;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
 import org.hibernate.query.Query;
 import util.HibernateSessionFactoryUtil;
 
@@ -17,14 +18,13 @@ import java.util.List;
 @RequiredArgsConstructor
 public class UserDao {
 
-/*    private final ObjectMapper objectMapper;*/
-    private final File userFile;
-
     @SneakyThrows
     public void save(User user) {
-        List<User> users = findAll();
-        users.add(user);
-       // objectMapper.writeValue(userFile, users);
+        try (Session session = HibernateSessionFactoryUtil.getSessionFactory().openSession()) {
+            Transaction tx = session.beginTransaction();
+            session.persist(user);
+            tx.commit();
+        }
     }
 
     @SneakyThrows
