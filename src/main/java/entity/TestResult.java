@@ -7,6 +7,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.UuidGenerator;
 
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Data
@@ -25,16 +26,17 @@ public class TestResult {
     @JoinColumn(name = "test_id")
     private Test test;
 
-    /*@Column(nullable = false)
-    private String testName; // зачем если есть тест?
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
 
-    @Column(nullable = false)
-    private String testTopic; // тоже самое*/
+    @Column(nullable = false, name = "completion_date")
+    private LocalDateTime completionDate;
 
-    @Column(nullable = false)
+    @Column(nullable = false, name = "total_questions")
     private int totalQuestions;
 
-    @Column(nullable = false)
+    @Column(nullable = false, name = "correct_answers")
     private int correctAnswers;
 
     @Column(nullable = false)

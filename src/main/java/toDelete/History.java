@@ -1,3 +1,4 @@
+/*
 package entity;
 
 import com.vladmihalcea.hibernate.type.json.JsonType;
@@ -36,3 +37,4 @@ public class History {
     @JoinColumn(name = "test_result_id", nullable = false)
     private TestResult testResult;
 }
+*/

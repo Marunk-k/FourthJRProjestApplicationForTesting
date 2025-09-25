@@ -1,10 +1,7 @@
 package listener;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
-import dao.HistoryDao;
 import dao.TestDao;
+import dao.TestResultDAO;
 import dao.UserDao;
 import jakarta.servlet.ServletContext;
 import jakarta.servlet.ServletContextEvent;
@@ -19,7 +16,7 @@ import liquibase.database.Database;
 import liquibase.database.DatabaseFactory;
 import liquibase.database.jvm.JdbcConnection;
 import liquibase.resource.ClassLoaderResourceAccessor;
-import java.io.File;
+
 import java.io.InputStream;
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -37,7 +34,7 @@ public class ContextListener implements ServletContextListener {
         } catch (Exception e) {
             System.err.println("Liquibase migration failed: " + e.getMessage());
             e.printStackTrace();
-            throw e; // Перебросьте исключение, чтобы видеть полный стектрейс
+            throw e;
         }
     }
 
@@ -84,19 +81,17 @@ public class ContextListener implements ServletContextListener {
         CredentialsExtractor credentialsExtractor = new CredentialsExtractor();
         UserDao userDao = new UserDao();
         TestDao testDao = new TestDao();
-        HistoryDao historyDao = new HistoryDao();
+        TestResultDAO testResultDAO = new TestResultDAO();
 
         UserService userService = new UserService(userDao);
         AuthService authService = new AuthService(credentialsExtractor, userService);
         TestService testService = new TestService(testDao);
-        HistoryService historyService = new HistoryService(historyDao, testService);
-        ResultService resultService = new ResultService();
+        TestResultService testResultService = new TestResultService(testResultDAO, testDao, userDao);
 
         context.setAttribute("credentialsExtractor", credentialsExtractor);
         context.setAttribute("userService", userService);
         context.setAttribute("authService", authService);
         context.setAttribute("testService", testService);
-        context.setAttribute("historyService", historyService);
-        context.setAttribute("resultService", resultService);
+        context.setAttribute("resultService", testResultService);
     }
 }

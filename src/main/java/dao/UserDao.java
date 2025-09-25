@@ -14,6 +14,7 @@ import util.HibernateSessionFactoryUtil;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 @RequiredArgsConstructor
 public class UserDao {
@@ -35,6 +36,19 @@ public class UserDao {
         } catch (Exception e) {
             e.printStackTrace();
             return List.of();
+        }
+    }
+
+    public User findById(UUID userId) {
+        try (Session session = HibernateSessionFactoryUtil.getSessionFactory().openSession()) {
+            String hql = "SELECT DISTINCT u FROM User u " +
+                    "WHERE u.id = :userId";
+            Query<User> query = session.createQuery(hql, User.class);
+            query.setParameter("userId", userId);
+            return query.getSingleResult();
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
         }
     }
 }

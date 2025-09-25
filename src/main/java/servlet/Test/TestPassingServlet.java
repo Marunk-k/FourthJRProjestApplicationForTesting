@@ -6,7 +6,7 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import service.HistoryService;
+import service.TestResultService;
 import service.TestService;
 
 import java.io.IOException;
@@ -14,12 +14,12 @@ import java.io.IOException;
 @WebServlet(urlPatterns = "/secure/testPassing")
 public class TestPassingServlet extends HttpServlet {
     private TestService testService;
-    private HistoryService historyService;
+    private TestResultService testResultService;
 
     @Override
     public void init(ServletConfig config) throws ServletException {
         testService = (TestService) config.getServletContext().getAttribute("testService");
-        historyService = (HistoryService) config.getServletContext().getAttribute("historyService");
+        testResultService = (TestResultService) config.getServletContext().getAttribute("resultService");
     }
 
     @Override
@@ -34,7 +34,7 @@ public class TestPassingServlet extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        historyService.prepareResult(req);
+         testResultService.prepareResult(req);
         resp.sendRedirect(req.getContextPath() + "/secure/testResult");
     }
 }

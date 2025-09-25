@@ -6,26 +6,27 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import service.ResultService;
+import service.TestResultService;
 
 import java.io.IOException;
 
 @WebServlet("/secure/testResult")
 public class TestResultServlet extends HttpServlet {
-    ResultService resultService;
+    TestResultService testResultService;
 
     @Override
     public void init(ServletConfig config) throws ServletException {
         super.init(config);
-        resultService = (ResultService) config.getServletContext().getAttribute("resultService");
+        testResultService = (TestResultService) config.getServletContext().getAttribute("resultService");
     }
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        if (resultService.prepareResult(req)) {
+        if (testResultService.prepareResult(req)) {
             req.getRequestDispatcher("/secure/testResult.jsp").forward(req, resp);
         } else {
             resp.sendRedirect(req.getContextPath() + "/secure/tests");
         }
+        req.getRequestDispatcher("/secure/testResult.jsp").forward(req, resp);
     }
 }
