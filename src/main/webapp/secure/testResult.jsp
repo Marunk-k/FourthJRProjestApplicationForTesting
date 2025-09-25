@@ -106,8 +106,8 @@
 
 <div class="container">
     <div class="result-header">
-        <h1 class="result-title">Результаты теста: ${testResult.testName}</h1>
-        <div class="result-topic">Тема: ${testResult.testTopic}</div>
+        <h1 class="result-title">Результаты теста: ${testResult.test.name}</h1>
+        <div class="result-topic">Тема: ${testResult.test.topic}</div>
     </div>
 
     <div class="result-summary">

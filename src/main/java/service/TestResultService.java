@@ -21,14 +21,10 @@ public class TestResultService {
     private final TestDao testDao;
     private final UserDao userDao;
 
-    public boolean prepareResult(HttpServletRequest req) {
+    public void prepareResult(HttpServletRequest req) {
         TestResult result = extractResult(req);
-        if (result == null) {
-            return false;
-        }
         testResultDAO.save(result);
         req.getSession().setAttribute("testResult", result);
-        return true;
     }
 
 
@@ -95,7 +91,6 @@ public class TestResultService {
 
     private TestResult buildTestResult(Test test, int totalQuestions, int correctAnswers, User user) {
         int score = calculateScore(totalQuestions, correctAnswers);
-        // тут пробелма
 
         return TestResult.builder()
                 .test(test)
@@ -106,14 +101,6 @@ public class TestResultService {
                 .score(score)
                 .build();
 
-        /*return TestResult.builder()
-                .test(test)
-                .testName(test.getName())
-                .testTopic(test.getTopic())
-                .totalQuestions(totalQuestions)
-                .correctAnswers(correctAnswers)
-                .score(score)
-                .build();*/
     }
 
     private int calculateScore(int totalQuestions, int correctAnswers) {
@@ -143,16 +130,16 @@ public class TestResultService {
     }
 
     public void prepareBestResults(HttpServletRequest req) {
-       /* UUID userId = ((User)req.getSession().getAttribute("user")).getId();
+        UUID userId = ((User)req.getSession().getAttribute("user")).getId();
         List<TestResult> bestResults = extractBestResults(userId);
-        req.setAttribute("bestResults", bestResults);*/
+        req.setAttribute("bestResults", bestResults);
     }
 
-   // public List<TestResult> extractBestResults(UUID id) {
-        /*List<History> history = findByUserId(id);
+    public List<TestResult> extractBestResults(UUID userId) {
+        List<TestResult> testResults = testResultDAO.findAllByUserId(userId);
 
-        return history.stream()
-                .map(History::getTestResult)
+
+        return testResults.stream()
                 .filter(tr -> tr.getTest() != null) // Фильтруем результаты с существующими тестами
                 .collect(Collectors.toMap(
                         testResult -> testResult.getTest().getId(), // Используем ID теста из связи
@@ -162,8 +149,8 @@ public class TestResultService {
                 ))
                 .values()
                 .stream()
-                .toList();*/
-    //}
+                .toList();
+    }
 
 
     /*
@@ -177,5 +164,16 @@ public class TestResultService {
     private void setAttribute(HttpServletRequest req, TestResult result) {
         req.getSession().removeAttribute("testResult");
         req.setAttribute("testResult", result);
+    }
+
+    public boolean prepareResult2(HttpServletRequest req) {
+        TestResult result = (TestResult) req.getSession().getAttribute("testResult");
+
+        if (result == null) {
+            return false;
+        }
+
+        setAttribute(req, result);
+        return true;
     }
 }

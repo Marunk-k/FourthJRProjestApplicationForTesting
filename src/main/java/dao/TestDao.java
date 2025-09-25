@@ -69,6 +69,10 @@ public class TestDao {
     public void save(Test test) {
         try (Session session = HibernateSessionFactoryUtil.getSessionFactory().openSession()) {
             Transaction tx = session.beginTransaction();
+            for (TestQuestion question : test.getQuestions()) {
+                session.persist(question);
+            }
+
             session.persist(test);
             tx.commit();
         }

@@ -1,6 +1,8 @@
 package service;
 
 import dao.TestDao;
+import dao.TestResultDAO;
+import dao.UserDao;
 import entity.Test;
 import entity.TestQuestion;
 import entity.TestResult;
@@ -60,7 +62,18 @@ public class TestService {
         List<TestQuestion> questions = extractQuestionsFromRequest(req);
         User user = getCurrentUser(req);
 
-        Test test = new Test(UUID.randomUUID(), user, testName, topic, questions, timeLimitMinutes);
+        Test test = Test.builder()
+                .createdBy(user)
+                .name(testName)
+                .topic(topic)
+                .questions(questions)
+                .timeLimitMinutes(timeLimitMinutes)
+                .build();
+
+        for (TestQuestion q : questions) {
+            q.setTest(test);
+        }
+
         testDao.save(test);
     }
 
@@ -94,24 +107,22 @@ public class TestService {
         QuestionType type = extractQuestionType(req, questionIndex);
         List<String> answers = extractAnswers(req, questionIndex);
         List<Integer> rightIndexes = extractCorrectAnswers(req, questionIndex, answers.size(), type);
-        Test test = extractTest(req, questionIndex);
-        return new TestQuestion(
-                UUID.randomUUID(),
-                test,
-                desc,
-                answers,
-                rightIndexes,
-                type
-        );
+
+        return  TestQuestion.builder()
+                .description(desc)
+                .answers(answers)
+                .rightAnswerIndexes(rightIndexes)
+                .type(type)
+                .build();
     }
 
-    private Test extractTest(HttpServletRequest req, int questionIndex) {
-        /*String typeStr = req.getParameter("questions[" + questionIndex + "].type");
+    /*private Test extractTest(HttpServletRequest req, int questionIndex) {
+        *//*String typeStr = req.getParameter("questions[" + questionIndex + "].type");
         if (typeStr == null) {
             return QuestionType.SINGLE;
-        }*/
-        return testDao.findById(UUID.fromString("00000000-0000-0000-0000-000000000001"));
-    }
+        }*//*
+        return testDao.findById(UUID.fromString(req.getParameter("testId")));
+    }*/
 
 
     private QuestionType extractQuestionType(HttpServletRequest req, int questionIndex) {

@@ -2,6 +2,7 @@ package dao;
 
 import entity.Test;
 import entity.TestResult;
+import entity.User;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import org.hibernate.Session;
@@ -17,13 +18,17 @@ public class TestResultDAO {
 
     public List<TestResult> findAllByUserId(UUID userId) {
         try (Session session = HibernateSessionFactoryUtil.getSessionFactory().openSession()) {
-            Query<TestResult> query = session.createQuery("FROM TestResult", TestResult.class);
-            return query.list(); // тут пока все а не по юзеру
+            String hql = "SELECT DISTINCT tr FROM TestResult tr " +
+                    "LEFT JOIN FETCH tr.test t " +
+                    "LEFT JOIN FETCH tr.user u " +
+                    "WHERE tr.user.id = :userId";
+            Query<TestResult> query = session.createQuery(hql, TestResult.class);
+            query.setParameter("userId", userId);
+            return query.list();
         } catch (Exception e) {
             e.printStackTrace();
-            return List.of();
+            return null;
         }
-
     }
 
     @SneakyThrows
@@ -34,4 +39,6 @@ public class TestResultDAO {
             tx.commit();
         }
     }
+
+
 }

@@ -7,7 +7,7 @@
         <sql>
             CREATE TABLE test_result (
                  id UUID PRIMARY KEY,
-                 test_id UUID REFERENCES test(id) ON DELETE SET NULL,
+                 test_id UUID REFERENCES test(id) ON DELETE CASCADE,
                  user_id UUID REFERENCES app_user(id) ON DELETE CASCADE,
                  completion_date TIMESTAMP NOT NULL,
                  total_questions INTEGER DEFAULT 0,

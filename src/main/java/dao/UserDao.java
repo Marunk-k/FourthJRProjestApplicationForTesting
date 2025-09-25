@@ -11,8 +11,6 @@ import org.hibernate.Transaction;
 import org.hibernate.query.Query;
 import util.HibernateSessionFactoryUtil;
 
-import java.io.File;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 

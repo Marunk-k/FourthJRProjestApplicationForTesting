@@ -5,9 +5,9 @@
 <%
     User currentUser = (User) session.getAttribute("user");
     String backUrl = request.getContextPath() + "/secure/userMain";
-    /*if (currentUser != null && "ADMIN".equalsIgnoreCase(currentUser.getRole().toString())) {
+    if (currentUser != null && "ADMIN".equalsIgnoreCase(currentUser.getRole().toString())) {
         backUrl = request.getContextPath() + "/secure/admin/adminMain";
-    }*/
+    }
 %>
 <!DOCTYPE html>
 <html lang="ru">
@@ -129,15 +129,15 @@
                 <c:forEach var="record" items="${userHistory}">
                     <tr>
                         <td>${record.completionDate}</td>
-                        <td>${record.testResult.testName}</td>
-                        <td>${record.testResult.testTopic}</td>
+                        <td>${record.test.name}</td>
+                        <td>${record.test.topic}</td>
                         <td class="score-cell
                             <c:choose>
-                                <c:when test="${record.testResult.score >= 80}">score-high</c:when>
-                                <c:when test="${record.testResult.score >= 60}">score-medium</c:when>
+                                <c:when test="${record.score >= 80}">score-high</c:when>
+                                <c:when test="${record.score >= 60}">score-medium</c:when>
                                 <c:otherwise>score-low</c:otherwise>
                             </c:choose>
-                        ">${record.testResult.score}%</td>
+                        ">${record.score}%</td>
                     </tr>
                 </c:forEach>
             </table>

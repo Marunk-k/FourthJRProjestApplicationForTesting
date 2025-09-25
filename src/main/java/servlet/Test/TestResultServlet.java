@@ -22,7 +22,7 @@ public class TestResultServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        if (testResultService.prepareResult(req)) {
+        if (testResultService.prepareResult2(req)) {
             req.getRequestDispatcher("/secure/testResult.jsp").forward(req, resp);
         } else {
             resp.sendRedirect(req.getContextPath() + "/secure/tests");

@@ -5,9 +5,9 @@
 <%
     User currentUser = (User) session.getAttribute("user");
     String backUrl = request.getContextPath() + "/secure/userMain";
-   /* if (currentUser != null && "ADMIN".equalsIgnoreCase(currentUser.getRole().toString())) {
+    if (currentUser != null && "ADMIN".equalsIgnoreCase(currentUser.getRole().toString())) {
         backUrl = request.getContextPath() + "/secure/admin/adminMain";
-    }*/
+    }
 %>
 <!DOCTYPE html>
 <html lang="ru">
@@ -114,8 +114,8 @@
                 </tr>
                 <c:forEach var="result" items="${bestResults}">
                     <tr>
-                        <td>${result.testName}</td>
-                        <td>${result.testTopic}</td>
+                        <td>${result.test.name}</td>
+                        <td>${result.test.topic}</td>
                         <td class="
                             <c:choose>
                                 <c:when test="${result.score >= 80}">score-high</c:when>
