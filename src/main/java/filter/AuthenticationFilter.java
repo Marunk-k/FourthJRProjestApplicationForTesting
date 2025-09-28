@@ -23,7 +23,7 @@ public class AuthenticationFilter extends HttpFilter {
         if (session.getAttribute(WebConstants.USER) != null) {
             chain.doFilter(req, res);
         } else {
-            req.getRequestDispatcher(WebConstants.URL_LOGIN).forward(request, res);
+            req.getRequestDispatcher(WebConstants.PATH_LOGIN).forward(request, res);
         }
 
     }

@@ -2,8 +2,10 @@ package entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.UuidGenerator;
 
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 @Data
 @NoArgsConstructor
@@ -14,6 +16,9 @@ import java.time.LocalDateTime;
 public class LoginAttempt {
 
     @Id
+    @UuidGenerator
+    private UUID id;
+
     @Column(name = "login", nullable = false, unique = true)
     private String login;
 

@@ -25,7 +25,7 @@ public class TestResultServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         UUID resultId = UUID.fromString(req.getParameter("id"));
-        TestResult testResult = testResultServiceImpl.findByTestId(resultId).orElseThrow();
+        TestResult testResult = testResultServiceImpl.findById(resultId).orElseThrow(() -> new IllegalArgumentException("Результат теста с id=" + resultId + " не найден"));
         req.setAttribute("testResult", testResult);
 
         req.getRequestDispatcher("/secure/testResult.jsp").forward(req, resp);

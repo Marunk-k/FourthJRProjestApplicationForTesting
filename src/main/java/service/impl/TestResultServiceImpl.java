@@ -27,9 +27,9 @@ public class TestResultServiceImpl extends BaseServiceImpl implements TestResult
         executeWrite(session -> testResultDao.save(session, result));
     }
 
-    public Optional<TestResult> findByTestId(UUID testId) {
+    public Optional<TestResult> findById(UUID resultId) {
         return executeRead(session -> Optional.ofNullable(
-                testResultDao.findByTestId(session, testId)
+                testResultDao.findById(session, resultId)
         ));
     }
 

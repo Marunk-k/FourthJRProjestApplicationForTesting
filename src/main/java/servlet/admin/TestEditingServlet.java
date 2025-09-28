@@ -1,6 +1,8 @@
 package servlet.admin;
 
 import entity.Test;
+import entity.TestQuestion;
+import enums.QuestionType;
 import jakarta.servlet.ServletConfig;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -11,6 +13,9 @@ import servlet.BaseServlet;
 import util.WebConstants;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @WebServlet(urlPatterns = WebConstants.URL_TEST_EDIT)
@@ -54,19 +59,21 @@ public class TestEditingServlet extends BaseServlet {
 
         try {
             UUID testId = UUID.fromString(idParam);
-            Test test = testServiceImpl.findById(testId).get();
-            if (test == null) {
+            Optional<Test> otpTest = testServiceImpl.findById(testId);
+            if (otpTest.isEmpty()) {
                 resp.sendError(HttpServletResponse.SC_NOT_FOUND, "Test not found");
                 return;
             }
 
+            Test test = otpTest.get();
             test.setName(name);
             test.setTopic(topic);
 
-            // тут можно обновлять и вопросы, если они приходят в форме
-            // (parse parameters -> update questions)
+            List<TestQuestion> updatedQuestions = extractQuestionsFromRequest(req);
+            updatedQuestions.forEach(q -> q.setTest(test));
+            test.setQuestions(updatedQuestions);
 
-            testServiceImpl.save(test);
+            testServiceImpl.update(test);
 
             resp.sendRedirect(req.getContextPath() + "/secure/admin/testManage");
         } catch (IllegalArgumentException e) {
@@ -75,5 +82,49 @@ public class TestEditingServlet extends BaseServlet {
             logger.error("Error updating test {} by user {}", idParam, getUser(req).getId(), e);
             resp.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Unable to update test");
         }
+    }
+
+    private List<TestQuestion> extractQuestionsFromRequest(HttpServletRequest req) {
+        List<TestQuestion> questions = new ArrayList<>();
+        int i = 0;
+
+        while (true) {
+            String desc = req.getParameter("q" + i + "_description");
+            if (desc == null || desc.trim().isEmpty()) break;
+
+            String typeStr = req.getParameter("q" + i + "_type");
+            QuestionType type = typeStr != null ? QuestionType.valueOf(typeStr) : QuestionType.SINGLE;
+
+            // ответы
+            List<String> answers = new ArrayList<>();
+            List<Integer> rightIndexes = new ArrayList<>();
+            int j = 0;
+            while (true) {
+                String ans = req.getParameter("q" + i + "_answer" + j);
+                if (ans == null) break;
+                answers.add(ans);
+
+                String correct = req.getParameter("q" + i + "_correct" + j);
+                if (correct != null) {
+                    rightIndexes.add(j);
+                }
+                j++;
+            }
+
+            if (type == QuestionType.SINGLE && !rightIndexes.isEmpty()) {
+                rightIndexes = List.of(rightIndexes.get(0));
+            }
+
+            TestQuestion question = TestQuestion.builder()
+                    .description(desc)
+                    .type(type)
+                    .answers(answers)
+                    .rightAnswerIndexes(rightIndexes)
+                    .build();
+
+            questions.add(question);
+            i++;
+        }
+        return questions;
     }
 }

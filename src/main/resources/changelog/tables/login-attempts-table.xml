@@ -6,7 +6,8 @@
     <changeSet id="001-create-login-attempts-table" author="">
         <sql>
             CREATE TABLE login_attempts  (
-             login VARCHAR PRIMARY KEY,
+             id UUID PRIMARY KEY,
+             login VARCHAR UNIQUE,
              count_attempts INTEGER DEFAULT 0,
              blocked_until TIMESTAMP
             );

@@ -7,9 +7,9 @@ import java.util.*;
 
 public class TestResultDao implements BaseDao<TestResult>{
 
-    public TestResult findByTestId(Session session, UUID testId) {
-        return session.createQuery("SELECT DISTINCT r FROM TestResult r JOIN FETCH r.test WHERE r.test.id = :id", TestResult.class)
-                .setParameter("id", testId)
+    public TestResult findById(Session session, UUID resultId) {
+        return session.createQuery("SELECT DISTINCT r FROM TestResult r JOIN FETCH r.test WHERE r.id = :id", TestResult.class)
+                .setParameter("id", resultId)
                 .uniqueResult();
     }
 

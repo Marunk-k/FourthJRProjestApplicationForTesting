@@ -48,6 +48,7 @@ public class HibernateSessionFactoryUtil {
                         .addAnnotatedClass(entity.Test.class)
                         .addAnnotatedClass(entity.TestQuestion.class)
                         .addAnnotatedClass(entity.TestResult.class)
+                        .addAnnotatedClass(entity.LoginAttempt.class)
                         .getMetadataBuilder()
                         .build();
 

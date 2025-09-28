@@ -43,4 +43,8 @@ public class TestDao implements BaseDao<Test>{
     public void delete(Session session, Test test) {
         session.remove(test);
     }
+
+    public void update(Session session, Test test) {
+        session.merge(test);
+    }
 }

@@ -32,4 +32,6 @@ public class AuthServlet extends BaseServlet {
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         req.getRequestDispatcher(getInitParameter(WebConstants.PARAM_RESOURCE_NAME)).forward(req, resp);
     }
+
+
 }

@@ -7,6 +7,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
 import org.mindrot.jbcrypt.BCrypt;
 import dto.AuthResult;
 import service.AuthService;
@@ -17,48 +19,74 @@ import enums.Status;
 
 import java.util.Optional;
 
-@RequiredArgsConstructor
-public class AuthServiceImpl implements AuthService {
+
+public class AuthServiceImpl extends BaseServiceImpl implements AuthService {
 
     private final CredentialsExtractor credentialsExtractor;
     private final UserServiceImpl userServiceImpl;
     private final LoginAttemptService loginAttemptService;
 
+    public AuthServiceImpl(SessionFactory sessionFactory, CredentialsExtractor credentialsExtractor, UserServiceImpl userServiceImpl, LoginAttemptService loginAttemptService) {
+        super(sessionFactory);
+        this.credentialsExtractor = credentialsExtractor;
+        this.userServiceImpl = userServiceImpl;
+        this.loginAttemptService = loginAttemptService;
+    }
+
     public AuthResult authenticate(HttpServletRequest req) {
+
         Credentials credentials = credentialsExtractor.extract(req);
-        Optional<User> optionalUser = userServiceImpl.findUserByCredentials(credentials);
 
-        if (optionalUser.isPresent()) {
-            User user = optionalUser.get();
-            loginAttemptService.findByLogin(credentials.getLogin()).ifPresent(loginAttemptService::reset);
-            setUserInSession(user, req);
-            return new AuthResult(Status.SUCCESS);
-        } else {
+        try (Session session = sessionFactory.openSession()) {
+            session.beginTransaction();
+
             String login = credentials.getLogin();
-            LoginAttempt attempt = loginAttemptService.findByLogin(login)
-                    .orElse(LoginAttempt.builder()
-                            .login(login)
-                            .countAttempts(0)
-                            .build());
+            Optional<LoginAttempt> optionalAttempt = loginAttemptService.findByLogin(session, login);
 
-            if (attempt.isBlocked()) {
+            optionalAttempt.ifPresent(attempt -> {
+                if (attempt.isBlockedExpired()) {
+                    attempt.reset();
+                    loginAttemptService.save(session, attempt);
+                }
+            });
+
+            if (optionalAttempt.isPresent() && optionalAttempt.get().isBlocked()) {
                 return new AuthResult(Status.BLOCKED);
             }
 
-            if (attempt.isBlockedExpired()) {
-                attempt.reset();
+            Optional<User> optionalUser = userServiceImpl.findUserByCredentials(credentials);
+            AuthResult result;
+
+            if (optionalUser.isPresent()) {
+                User user = optionalUser.get();
+                // Только если пользователь не заблокирован, сбрасываем попытки
+                optionalAttempt.ifPresent(attempt -> loginAttemptService.reset(session, attempt));
+                setUserInSession(user, req);
+                result = new AuthResult(Status.SUCCESS);
+
+            } else {
+                LoginAttempt attempt = optionalAttempt.orElse(LoginAttempt.builder()
+                        .login(login)
+                        .countAttempts(0)
+                        .build());
+
+                if (attempt.isBlockedExpired()) {
+                    attempt.reset();
+                }
+
+                attempt.incrementCountOfAttempts();
+                loginAttemptService.save(session, attempt);
+
+                result = new AuthResult(Status.FAILED);
             }
 
-            attempt.incrementCountOfAttempts();
-            loginAttemptService.save(attempt);
+            session.getTransaction().commit();
+            return result;
 
-            return new AuthResult(Status.FAILED);
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new RuntimeException(e);
         }
-
-
-        /*loginAttemptService.findByUserId(user.getId()).ifPresent(loginAttemptService::reset);
-        setUserInSession(user, req);
-        return new AuthResult(Status.SUCCESS);*/
     }
 
     private void setUserInSession(User user, HttpServletRequest req) {

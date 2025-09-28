@@ -36,14 +36,15 @@ public final class WebConstants {
     public static final String ATTR_USER_HISTORY = "userHistory";
     public static final String ATTR_BEST_RESULTS = "bestResults";
     public static final String TEST_ID = "testId";
-    public static final String TEST_NAME = "testName";
-    public static final String TEST_TOPIC = "testTopic";
+    public static final String TEST_NAME = "name";
+    public static final String TEST_TOPIC = "topic";
     public static final String TEST_TIME_LIMIT = "timeLimitMinutes";
     public static final String USER = "user";
     public static final String UTF = "UTF-8";
     public static final String CONTENT_TYPE = "text/html; charset=UTF-8";
     public static final String LOGIN = "login";
     public static final String PASSWORD = "password";
+    public static final String ID = "id";
 
     public static final String ERROR = "error";
 
@@ -58,9 +59,9 @@ public final class WebConstants {
     public static final String PATH_MY_RESULTS = "/secure/myResults.jsp";
     public static final String PATH_USER_MAIN = "/secure/userMain.jsp";
     public static final String PATH_USER_MAIN_NON_JSP = "/secure/userMain";
-    public static final String PATH_LOGIN = "/WEB-INF/jsp/login.jsp";
-    public static final String PATH_BLOCKED = "/WEB-INF/jsp/blocked.jsp";
-    public static final String PATH_REGISTER = "/WEB-INF/jsp/register.jsp";
+    public static final String PATH_LOGIN = "/login.jsp";
+    public static final String PATH_BLOCKED = "/blocked.jsp";
+    public static final String PATH_REGISTER = "/register.jsp";
 
     public static final String URL_AUTH = "/auth";;
     public static final String URL_LOGOUT = "/secure/logout";

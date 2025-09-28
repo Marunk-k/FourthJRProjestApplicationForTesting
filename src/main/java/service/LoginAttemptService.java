@@ -1,13 +1,13 @@
 package service;
 
 import entity.LoginAttempt;
+import org.hibernate.Session;
 
 import java.util.Optional;
 import java.util.UUID;
 
 public interface LoginAttemptService {
-    Optional<LoginAttempt> findByLogin(String login);
-    void save(LoginAttempt attempt);
-    void reset(LoginAttempt attempt);
-    void increment(LoginAttempt attempt);
+    Optional<LoginAttempt> findByLogin(Session session, String login);
+    void save(Session session, LoginAttempt attempt);
+    void reset(Session session, LoginAttempt attempt);
 }

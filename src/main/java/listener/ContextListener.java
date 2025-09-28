@@ -93,7 +93,7 @@ public class ContextListener implements ServletContextListener {
 
         LoginAttemptServiceImpl loginAttemptService = new LoginAttemptServiceImpl(sessionFactory, loginAttemptDao);
         UserServiceImpl userServiceImpl = new UserServiceImpl(sessionFactory, userDao);
-        AuthServiceImpl authServiceImpl = new AuthServiceImpl(credentialsExtractor, userServiceImpl, loginAttemptService);
+        AuthServiceImpl authServiceImpl = new AuthServiceImpl(sessionFactory, credentialsExtractor, userServiceImpl, loginAttemptService);
         TestServiceImpl testServiceImpl = new TestServiceImpl(sessionFactory, testDao);
         TestResultServiceImpl testResultServiceImpl = new TestResultServiceImpl(sessionFactory, testResultDAO);
         context.setAttribute("credentialsExtractor", credentialsExtractor);

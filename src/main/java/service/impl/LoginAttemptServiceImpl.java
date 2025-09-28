@@ -2,6 +2,7 @@ package service.impl;
 
 import dao.LoginAttemptDao;
 import entity.LoginAttempt;
+import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import service.LoginAttemptService;
 
@@ -17,29 +18,24 @@ public class LoginAttemptServiceImpl extends BaseServiceImpl implements LoginAtt
         this.loginAttemptDao = loginAttemptDao;
     }
 
-    @Override
-    public Optional<LoginAttempt> findByLogin(String login) {
-        return executeRead(session -> loginAttemptDao.findByLogin(session, login));
+    public Optional<LoginAttempt> findByLogin(Session session, String login) {
+        return loginAttemptDao.findByLogin(session, login);
     }
 
-    @Override
-    public void save(LoginAttempt attempt) {
-        executeWrite(session -> loginAttemptDao.save(session, attempt));
+    public void save(Session session, LoginAttempt attempt) {
+        loginAttemptDao.save(session, attempt);
     }
 
-    @Override
-    public void reset(LoginAttempt attempt) {
-        executeWrite(session -> {
-            attempt.reset();
-            loginAttemptDao.save(session, attempt);
-        });
+    public void reset(Session session, LoginAttempt attempt) {
+        attempt.reset();
+        loginAttemptDao.save(session, attempt);
     }
 
-    @Override
+   /* @Override
     public void increment(LoginAttempt attempt) {
         executeWrite(session -> {
             attempt.incrementCountOfAttempts();
             loginAttemptDao.save(session, attempt);
         });
-    }
+    }*/
 }

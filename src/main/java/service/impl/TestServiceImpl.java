@@ -37,6 +37,13 @@ public class TestServiceImpl extends BaseServiceImpl implements TestService {
         });
     }
 
+    public void update(Test test) {
+        executeWrite(session -> {
+            test.getQuestions().forEach(q -> q.setTest(test));
+            testDao.update(session, test);
+        });
+    }
+
     public void delete(UUID testId) {
         executeWrite(session -> {
             Test test = testDao.findById(session, testId);
