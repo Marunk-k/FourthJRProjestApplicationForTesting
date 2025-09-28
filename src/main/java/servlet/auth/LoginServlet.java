@@ -43,7 +43,7 @@ public class LoginServlet extends AuthServlet {
     }
 
     private void handleFailedAuthentication(HttpServletRequest req, HttpServletResponse resp) throws IOException {
-        req.getSession().setAttribute(WebConstants.ERROR, "Неверный логин или пароль");
+        req.getSession().setAttribute(WebConstants.ERROR, "Wrong login or password");
         resp.sendRedirect(WebConstants.PATH_LOGIN);
     }
 

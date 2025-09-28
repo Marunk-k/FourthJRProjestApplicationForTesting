@@ -63,7 +63,7 @@ public class TestCreatingServlet extends BaseServlet {
         if (timeLimitParam != null && !timeLimitParam.isEmpty()) {
             return Integer.parseInt(timeLimitParam);
         }
-        return 5; // default
+        return 5;
     }
 
     private List<TestQuestion> extractQuestionsFromRequest(HttpServletRequest req) {
@@ -72,7 +72,9 @@ public class TestCreatingServlet extends BaseServlet {
 
         while (true) {
             String desc = req.getParameter("questions[" + i + "].description");
-            if (desc == null || desc.trim().isEmpty()) break;
+            if (desc == null || desc.trim().isEmpty()) {
+                break;
+            }
             questions.add(createQuestion(req, i));
             i++;
         }
@@ -103,7 +105,9 @@ public class TestCreatingServlet extends BaseServlet {
         int j = 0;
         while (true) {
             String answer = req.getParameter("questions[" + index + "].answers[" + j + "]");
-            if (answer == null) break;
+            if (answer == null) {
+                break;
+            }
             answers.add(answer);
             j++;
         }

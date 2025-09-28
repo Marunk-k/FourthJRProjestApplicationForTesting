@@ -40,10 +40,8 @@ public class TestEditingServlet extends BaseServlet {
 
     private void setAttributesForTestEditPage(HttpServletRequest req) {
         UUID testId = UUID.fromString(req.getParameter("testId"));
-        Test test = testServiceImpl.findById(testId).get();
+        Test test = testServiceImpl.findById(testId).orElseThrow(() -> new NullPointerException("Test not found"));
         req.setAttribute("test", test);
-
-
     }
 
     @Override
@@ -95,7 +93,6 @@ public class TestEditingServlet extends BaseServlet {
             String typeStr = req.getParameter("q" + i + "_type");
             QuestionType type = typeStr != null ? QuestionType.valueOf(typeStr) : QuestionType.SINGLE;
 
-            // ответы
             List<String> answers = new ArrayList<>();
             List<Integer> rightIndexes = new ArrayList<>();
             int j = 0;
