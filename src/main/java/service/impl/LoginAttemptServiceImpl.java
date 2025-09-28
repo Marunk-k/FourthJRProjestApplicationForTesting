@@ -30,12 +30,4 @@ public class LoginAttemptServiceImpl extends BaseServiceImpl implements LoginAtt
         attempt.reset();
         loginAttemptDao.save(session, attempt);
     }
-
-   /* @Override
-    public void increment(LoginAttempt attempt) {
-        executeWrite(session -> {
-            attempt.incrementCountOfAttempts();
-            loginAttemptDao.save(session, attempt);
-        });
-    }*/
 }

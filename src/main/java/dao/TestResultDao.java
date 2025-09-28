@@ -4,6 +4,7 @@ import entity.TestResult;
 import org.hibernate.Session;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 public class TestResultDao implements BaseDao<TestResult>{
 
@@ -38,13 +39,19 @@ public class TestResultDao implements BaseDao<TestResult>{
                 .setParameter("userId", userId)
                 .getResultList();
 
-        Map<UUID, TestResult> bestPerTest = new LinkedHashMap<>();
-        for (TestResult tr : results) {
-            UUID testId = tr.getTest().getId();
-            bestPerTest.putIfAbsent(testId, tr);
-        }
+        Map<UUID, TestResult> bestPerTest = findBestPerTest(results);
 
         return new ArrayList<>(bestPerTest.values());
+    }
+
+    private Map<UUID, TestResult> findBestPerTest(List<TestResult> results) {
+        return results.stream()
+                .collect(Collectors.toMap(
+                        tr -> tr.getTest().getId(),
+                        tr -> tr,
+                        (existing, replacement) -> existing,
+                        LinkedHashMap::new
+                ));
     }
 
     public void save(Session session, TestResult result) {

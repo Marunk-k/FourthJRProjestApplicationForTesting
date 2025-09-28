@@ -19,10 +19,11 @@ public class RoleFilter extends HttpFilter {
 
     @Override
     public void doFilter(ServletRequest req, ServletResponse res, FilterChain chain) throws IOException, ServletException {
-        HttpSession session = ((HttpServletRequest) req).getSession();
+        HttpServletRequest request = (HttpServletRequest) req;
+        HttpSession session = request.getSession();
         User user = (User) session.getAttribute(WebConstants.USER);
         Role role = user.getRole();
-        HttpServletRequest request = (HttpServletRequest) req;
+
 
         if (role.equals(Role.ADMIN)) {
             chain.doFilter(req, res);

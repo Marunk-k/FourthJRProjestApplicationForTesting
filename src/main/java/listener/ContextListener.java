@@ -45,7 +45,6 @@ public class ContextListener implements ServletContextListener {
 
     private void runLiquibaseMigrations() {
         try {
-            // Явная регистрация драйвера
             Class.forName("org.postgresql.Driver");
         } catch (ClassNotFoundException e) {
             throw new RuntimeException("PostgreSQL JDBC Driver not found", e);
@@ -58,7 +57,6 @@ public class ContextListener implements ServletContextListener {
             String url = properties.getProperty("url");
             String username = properties.getProperty("username");
             String password = properties.getProperty("password");
-            System.out.println(url + " " + username + " " + password);
             String changeLogFile = properties.getProperty("changeLogFile");
 
             Connection connection = DriverManager.getConnection(url, username, password);
@@ -76,7 +74,7 @@ public class ContextListener implements ServletContextListener {
             connection.close();
 
         } catch (Exception e) {
-            throw new RuntimeException("Ошибка выполнения миграций Liquibase", e);
+            throw new RuntimeException("Error executing migrations Liquibase", e);
         }
     }
 
@@ -101,5 +99,10 @@ public class ContextListener implements ServletContextListener {
         context.setAttribute("authService", authServiceImpl);
         context.setAttribute("testService", testServiceImpl);
         context.setAttribute("resultService", testResultServiceImpl);
+    }
+
+    @Override
+    public void contextDestroyed(ServletContextEvent sce) {
+        HibernateSessionFactoryUtil.shutdown();
     }
 }

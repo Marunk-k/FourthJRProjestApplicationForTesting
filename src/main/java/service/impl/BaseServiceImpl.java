@@ -32,4 +32,17 @@ public class BaseServiceImpl implements BaseService {
             throw e;
         }
     }
+
+    protected <T> T executeWriteWithReturn(Function<Session, T> command) {
+        Transaction tx = null;
+        try (Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            T result = command.apply(session);
+            tx.commit();
+            return result;
+        } catch (Exception e) {
+            if (tx != null) tx.rollback();
+            throw e;
+        }
+    }
 }

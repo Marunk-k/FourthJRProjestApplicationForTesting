@@ -4,6 +4,7 @@ import entity.Test;
 import entity.TestQuestion;
 import entity.User;
 import lombok.Getter;
+import org.hibernate.Hibernate;
 import org.hibernate.SessionFactory;
 import org.hibernate.boot.Metadata;
 import org.hibernate.boot.MetadataSources;
@@ -24,20 +25,20 @@ public class HibernateSessionFactoryUtil {
             try {
                 Properties properties = new Properties();
 
-                properties.put(Environment.DRIVER, "org.postgresql.Driver");
-                properties.put(Environment.URL, "jdbc:postgresql://localhost:5432/testingAppDB");
-                properties.put(Environment.USER, "root");
-                properties.put(Environment.PASS, "root");
-                properties.put(Environment.DIALECT, "org.hibernate.dialect.PostgreSQLDialect");
+                properties.put(Environment.DRIVER, WebConstants.HIBERNATE_DRIVER);
+                properties.put(Environment.URL, WebConstants.HIBERNATE_URL);
+                properties.put(Environment.USER, WebConstants.HIBERNATE_USER);
+                properties.put(Environment.PASS, WebConstants.HIBERNATE_PASS);
+                properties.put(Environment.DIALECT, WebConstants.HIBERNATE_DIALECT);
 
-                properties.put(Environment.C3P0_MIN_SIZE, "5");
-                properties.put(Environment.C3P0_MAX_SIZE, "20");
-                properties.put(Environment.C3P0_TIMEOUT, "300");
-                properties.put(Environment.C3P0_MAX_STATEMENTS, "50");
+                properties.put(Environment.C3P0_MIN_SIZE, WebConstants.C3P0_MIN_SIZE);
+                properties.put(Environment.C3P0_MAX_SIZE, WebConstants.C3P0_MAX_SIZE);
+                properties.put(Environment.C3P0_TIMEOUT, WebConstants.C3P0_TIMEOUT);
+                properties.put(Environment.C3P0_MAX_STATEMENTS, WebConstants.C3P0_MAX_STATEMENTS);
 
-                properties.put(Environment.SHOW_SQL, "true");
-                properties.put(Environment.FORMAT_SQL, "true");
-                properties.put(Environment.HBM2DDL_AUTO, "validate");
+                properties.put(Environment.SHOW_SQL, WebConstants.HIBERNATE_SHOW_SQL);
+                properties.put(Environment.FORMAT_SQL, WebConstants.HIBERNATE_FORMAT_SQL);
+                properties.put(Environment.HBM2DDL_AUTO, WebConstants.HIBERNATE_HBM2DDL_AUTO);
 
                 StandardServiceRegistry standardRegistry = new StandardServiceRegistryBuilder()
                         .applySettings(properties)

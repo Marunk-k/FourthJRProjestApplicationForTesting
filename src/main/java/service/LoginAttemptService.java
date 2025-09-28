@@ -4,7 +4,6 @@ import entity.LoginAttempt;
 import org.hibernate.Session;
 
 import java.util.Optional;
-import java.util.UUID;
 
 public interface LoginAttemptService {
     Optional<LoginAttempt> findByLogin(Session session, String login);

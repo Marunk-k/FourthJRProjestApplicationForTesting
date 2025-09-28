@@ -12,6 +12,7 @@ import java.io.IOException;
 
 @WebFilter(urlPatterns = WebConstants.URL_ALL)
 public class EncodingFilter extends HttpFilter {
+
     @Override
     public void doFilter(ServletRequest req, ServletResponse res, FilterChain chain) throws IOException, ServletException {
         req.setCharacterEncoding(WebConstants.UTF);

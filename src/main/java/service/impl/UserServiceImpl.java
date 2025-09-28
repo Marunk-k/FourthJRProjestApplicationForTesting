@@ -19,11 +19,6 @@ public class UserServiceImpl extends BaseServiceImpl implements UserService {
         this.userDao = userDao;
     }
 
-    @Override
-    public User findUserByLogin(String login) {
-        return executeRead(session -> userDao.findByLogin(session, login));
-    }
-
     public void save(Credentials credentials) {
         executeWrite(session -> {
             User user = User.builder()

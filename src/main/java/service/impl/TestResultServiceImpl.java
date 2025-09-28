@@ -9,10 +9,8 @@ import org.hibernate.SessionFactory;
 import service.TestResultService;
 
 import java.time.LocalDateTime;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
+import java.util.stream.Collectors;
 
 public class TestResultServiceImpl extends BaseServiceImpl implements TestResultService {
 
@@ -38,25 +36,51 @@ public class TestResultServiceImpl extends BaseServiceImpl implements TestResult
     }
 
     public List<TestResult> extractBestResults(UUID userId) {
-        return executeRead(session -> testResultDao.findBestResultsByUser(session, userId));
+        return executeRead(session -> {
+            List<TestResult> results = testResultDao.findBestResultsByUser(session, userId);
+            return findBestPerTest(results);
+        });
+    }
+
+    private ArrayList<TestResult> findBestPerTest(List<TestResult> results) {
+        return new ArrayList<>(
+                results.stream()
+                        .collect(Collectors.toMap(
+                                tr -> tr.getTest().getId(),
+                                tr -> tr,
+                                (existing, replacement) -> existing,
+                                LinkedHashMap::new
+                        ))
+                        .values()
+        );
     }
 
     public TestResult save(Test test, User user, Map<Integer, List<Integer>> userAnswers) {
-        TestResult result = createTestResult(test, user, userAnswers);
-        executeWrite(session -> testResultDao.save(session, result));
-        return result;
+        return executeWriteWithReturn(session -> {
+            TestResult result = createTestResult(test, user, userAnswers);
+            testResultDao.save(session, result);
+            return result;
+        });
     }
 
     private TestResult createTestResult(Test test, User user, Map<Integer, List<Integer>> userAnswers) {
-        TestResult result = TestResult.builder()
+        int correctCount = countCorrectAnswers(test, userAnswers);
+        int questionCount = test.getQuestions().size();
+        int score = countScore(correctCount, questionCount);
+
+        return TestResult.builder()
                 .test(test)
                 .user(user)
+                .correctAnswers(correctCount)
+                .score(score)
                 .completionDate(LocalDateTime.now())
-                .totalQuestions(test.getQuestions().size())
+                .totalQuestions(questionCount)
                 .build();
+    }
 
-        int correctCount = 0;
+    private int countCorrectAnswers(Test test, Map<Integer, List<Integer>> userAnswers) {
         List<TestQuestion> questions = test.getQuestions();
+        int correctCount = 0;
         for (int i = 0; i < questions.size(); i++) {
             TestQuestion q = questions.get(i);
             List<Integer> selected = userAnswers.getOrDefault(i, List.of());
@@ -64,10 +88,11 @@ public class TestResultServiceImpl extends BaseServiceImpl implements TestResult
                 correctCount++;
             }
         }
+        return correctCount;
+    }
 
-        result.setCorrectAnswers(correctCount);
-        result.setScore((int) ((double) correctCount / questions.size() * 100));
-        return result;
+    private int countScore(int correctCount, int questionsSize) {
+        return (int) ((double) correctCount / questionsSize * 100);
     }
 }
 

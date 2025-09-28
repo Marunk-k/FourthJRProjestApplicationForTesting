@@ -20,8 +20,6 @@ public final class WebConstants {
     public static final String HIBERNATE_HBM2DDL_AUTO = "validate";
 
     public static final String PARAM_METHOD = "_method";
-    public static final String URL_LOGIN = "/login";
-    public static final String URL_USER_MAIN = "/secure/userMain";
 
     public static final String USER_SERVICE = "userService";
     public static final String AUTH_SERVICE = "authService";
@@ -44,10 +42,7 @@ public final class WebConstants {
     public static final String CONTENT_TYPE = "text/html; charset=UTF-8";
     public static final String LOGIN = "login";
     public static final String PASSWORD = "password";
-    public static final String ID = "id";
-
     public static final String ERROR = "error";
-
     public static final String PARAM_RESOURCE_NAME = "resourceName";
 
     public static final String PATH_ADMIN_MAIN = "/secure/admin/adminMain.jsp";
@@ -77,5 +72,8 @@ public final class WebConstants {
     public static final String URL_ADMIN = "/secure/admin/*";
     public static final String URL_SECURE= "/secure/*";
     public static final String URL_ALL= "/*";
+
+    public static final String URL_LOGIN = "/login";
+    public static final String URL_USER_MAIN = "/secure/userMain";
 
 }
