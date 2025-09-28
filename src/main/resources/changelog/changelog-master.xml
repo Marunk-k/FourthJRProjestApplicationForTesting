@@ -8,7 +8,6 @@
     <include file="changelog/tables/test-table.xml"/>
     <include file="changelog/tables/test-question-table.xml"/>
     <include file="changelog/tables/test-result-table.xml"/>
-  <!--  <include file="changelog/tables/history-table.xml"/>-->
     <include file="changelog/tables/login-attempts-table.xml"/>
 
     <include file="changelog/data/app-user-data.xml"/>

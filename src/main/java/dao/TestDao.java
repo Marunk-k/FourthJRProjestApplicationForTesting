@@ -1,99 +1,46 @@
 package dao;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import entity.Test;
-import entity.TestQuestion;
-import entity.User;
 import lombok.RequiredArgsConstructor;
-import lombok.SneakyThrows;
+import org.hibernate.Hibernate;
 import org.hibernate.Session;
-import org.hibernate.Transaction;
-import org.hibernate.query.Query;
-import util.HibernateSessionFactoryUtil;
 
-import java.io.File;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 @RequiredArgsConstructor
-public class TestDao {
+public class TestDao implements BaseDao<Test>{
 
-    @SneakyThrows
-    public List<Test> findAll() {
-        try (Session session = HibernateSessionFactoryUtil.getSessionFactory().openSession()) {
-            Query<Test> query = session.createQuery("FROM Test", Test.class);
-            return query.list();
-        } catch (Exception e) {
-            e.printStackTrace();
-            return List.of();
-        }
-
+    public List<Test> findAll(Session session) {
+        return session.createQuery("SELECT DISTINCT t FROM Test t ", Test.class)
+                .list();
     }
 
-    public List<Test> findByTopic(String topic) {
-        try (Session session = HibernateSessionFactoryUtil.getSessionFactory().openSession()) {
-            String hql = "SELECT DISTINCT t FROM Test t " +
-                    "LEFT JOIN FETCH t.questions q " +
-                    "WHERE t.topic = :topic";
-            Query<Test> query = session.createQuery(hql, Test.class);
-            query.setParameter("topic", topic);
-            return query.list();
-        } catch (Exception e) {
-            e.printStackTrace();
-            return null;
-        }
+    public Test findById(Session session, UUID testId) {
+        Test test = session.get(Test.class, testId);
+        Hibernate.initialize(test.getQuestions());
+
+        return test;
     }
 
-    public Test findById(UUID testId) {
-        try (Session session = HibernateSessionFactoryUtil.getSessionFactory().openSession()) {
-            String hql = "SELECT DISTINCT t FROM Test t " +
-                    "LEFT JOIN FETCH t.createdBy u " +
-                    "LEFT JOIN FETCH t.questions q " +
-                    "WHERE t.id = :testId";
-            Query<Test> query = session.createQuery(hql, Test.class);
-            query.setParameter("testId", testId);
-            System.out.println("fdfdfdfffdfdfd"+query.getSingleResult().getQuestions());
-            return query.getSingleResult();
-        } catch (Exception e) {
-            e.printStackTrace();
-            return null;
-        }
+    public Set<String> findAllTopics(Session session) {
+        return new HashSet<>(session.createQuery("SELECT DISTINCT t.topic FROM Test t", String.class)
+                .list());
     }
 
-    @SneakyThrows
-    public void save(Test test) {
-        try (Session session = HibernateSessionFactoryUtil.getSessionFactory().openSession()) {
-            Transaction tx = session.beginTransaction();
-            for (TestQuestion question : test.getQuestions()) {
-                session.persist(question);
-            }
-
-            session.persist(test);
-            tx.commit();
-        }
+    public List<Test> findByTopic(Session session, String topic) {
+        return session.createQuery("SELECT DISTINCT t FROM Test t WHERE t.topic = :topic", Test.class)
+                .setParameter("topic", topic)
+                .list();
     }
 
-    @SneakyThrows
-    public void deleteTest(Test test) {//UUID testId) {
-        try (Session session = HibernateSessionFactoryUtil.getSessionFactory().openSession()) {
-            Transaction tx = session.beginTransaction();
-            session.remove(test);
-            tx.commit();
-        }
+    public void save(Session session, Test test) {
+        session.persist(test);
     }
 
-    @SneakyThrows
-    public void update(Test newTest) {
-        try (Session session = HibernateSessionFactoryUtil.getSessionFactory().openSession()) {
-            Transaction tx = session.beginTransaction();
-            session.merge(newTest);
-            tx.commit();
-        }
+    public void delete(Session session, Test test) {
+        session.remove(test);
     }
-
 }

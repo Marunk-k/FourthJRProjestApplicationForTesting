@@ -20,47 +20,44 @@ public class HibernateSessionFactoryUtil {
     private HibernateSessionFactoryUtil() {}
 
     public static SessionFactory getSessionFactory() {
-        try {
-            Properties properties = new Properties();
+        if (sessionFactory == null) {
+            try {
+                Properties properties = new Properties();
 
-            // Базовая конфигурация
-            properties.put(Environment.DRIVER, "org.postgresql.Driver");
-            properties.put(Environment.URL, "jdbc:postgresql://localhost:5432/testingAppDB");
-            properties.put(Environment.USER, "root");
-            properties.put(Environment.PASS, "root");
-            properties.put(Environment.DIALECT, "org.hibernate.dialect.PostgreSQLDialect");
+                properties.put(Environment.DRIVER, "org.postgresql.Driver");
+                properties.put(Environment.URL, "jdbc:postgresql://localhost:5432/testingAppDB");
+                properties.put(Environment.USER, "root");
+                properties.put(Environment.PASS, "root");
+                properties.put(Environment.DIALECT, "org.hibernate.dialect.PostgreSQLDialect");
 
-            // Настройки пула соединений
-            properties.put(Environment.C3P0_MIN_SIZE, "5");
-            properties.put(Environment.C3P0_MAX_SIZE, "20");
-            properties.put(Environment.C3P0_TIMEOUT, "300");
-            properties.put(Environment.C3P0_MAX_STATEMENTS, "50");
+                properties.put(Environment.C3P0_MIN_SIZE, "5");
+                properties.put(Environment.C3P0_MAX_SIZE, "20");
+                properties.put(Environment.C3P0_TIMEOUT, "300");
+                properties.put(Environment.C3P0_MAX_STATEMENTS, "50");
 
-            // Другие настройки
-            properties.put(Environment.SHOW_SQL, "true");
-            properties.put(Environment.FORMAT_SQL, "true");
-            properties.put(Environment.HBM2DDL_AUTO, "validate");
+                properties.put(Environment.SHOW_SQL, "true");
+                properties.put(Environment.FORMAT_SQL, "true");
+                properties.put(Environment.HBM2DDL_AUTO, "validate");
 
-            // Создаем реестр сервисов с properties
-            StandardServiceRegistry standardRegistry = new StandardServiceRegistryBuilder()
-                    .applySettings(properties)
-                    .build();
+                StandardServiceRegistry standardRegistry = new StandardServiceRegistryBuilder()
+                        .applySettings(properties)
+                        .build();
 
-            // Создаем метаданные из реестра сервисов
-            Metadata metadata = new MetadataSources(standardRegistry)
-                    .addAnnotatedClass(entity.User.class)
-                    .addAnnotatedClass(entity.Test.class)
-                    .addAnnotatedClass(entity.TestQuestion.class)
-                    .addAnnotatedClass(entity.TestResult.class)
-                    .getMetadataBuilder()
-                    .build();
+                Metadata metadata = new MetadataSources(standardRegistry)
+                        .addAnnotatedClass(entity.User.class)
+                        .addAnnotatedClass(entity.Test.class)
+                        .addAnnotatedClass(entity.TestQuestion.class)
+                        .addAnnotatedClass(entity.TestResult.class)
+                        .getMetadataBuilder()
+                        .build();
 
-            // Создаем SessionFactory
-            return metadata.getSessionFactoryBuilder().build();
-        } catch (Exception e) {
-            System.err.println("Initial SessionFactory creation failed: " + e);
-            throw new ExceptionInInitializerError(e);
+                sessionFactory = metadata.getSessionFactoryBuilder().build();
+            } catch (Exception e) {
+                System.err.println("Initial SessionFactory creation failed: " + e);
+                throw new ExceptionInInitializerError(e);
+            }
         }
+        return sessionFactory;
     }
 
     public static void shutdown() {

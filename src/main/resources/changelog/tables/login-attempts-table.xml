@@ -6,7 +6,7 @@
     <changeSet id="001-create-login-attempts-table" author="">
         <sql>
             CREATE TABLE login_attempts  (
-             user_id UUID PRIMARY KEY REFERENCES app_user(id) ON DELETE CASCADE,
+             login VARCHAR PRIMARY KEY,
              count_attempts INTEGER DEFAULT 0,
              blocked_until TIMESTAMP
             );

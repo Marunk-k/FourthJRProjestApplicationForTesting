@@ -1,15 +1,16 @@
 package dto;
 
-import lombok.Getter;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
 import enums.Status;
+import lombok.NoArgsConstructor;
 
-@Getter
+@Data
+@Builder
+@AllArgsConstructor
 public class AuthResult {
 
     private final Status status;
-
-    public AuthResult(Status status) {
-        this.status = status;
-    }
 
 }

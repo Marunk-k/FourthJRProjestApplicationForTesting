@@ -1,28 +1,31 @@
-package dto;
+package entity;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import jakarta.persistence.*;
+import lombok.*;
 
 import java.time.LocalDateTime;
-import java.util.concurrent.atomic.AtomicInteger;
 
 @Data
-@Builder
-@AllArgsConstructor
 @NoArgsConstructor
-/*@Entity
-@Table(name = "ligin_attempts")*/
+@AllArgsConstructor
+@Builder
+@Entity
+@Table(name = "login_attempts")
 public class LoginAttempt {
 
-    private AtomicInteger countOfAttempts = new AtomicInteger(0);
+    @Id
+    @Column(name = "login", nullable = false, unique = true)
+    private String login;
 
+    @Column(name = "count_attempts", nullable = false)
+    private int countAttempts = 0;
+
+    @Column(name = "blocked_until")
     private LocalDateTime blockedUntil;
 
     public void incrementCountOfAttempts() {
-        int attempts = countOfAttempts.incrementAndGet();
-        if (attempts >= 3) {
+        countAttempts++;
+        if (countAttempts >= 3) {
             blockedUntil = LocalDateTime.now().plusMinutes(5);
         }
     }
@@ -36,8 +39,7 @@ public class LoginAttempt {
     }
 
     public void reset() {
-        countOfAttempts.set(0);
+        countAttempts = 0;
         blockedUntil = null;
     }
 }
-
