@@ -1,6 +1,7 @@
-package util;
+package dto;
 
 import lombok.Getter;
+import enums.Status;
 
 @Getter
 public class AuthResult {

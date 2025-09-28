@@ -9,7 +9,7 @@ import entity.TestResult;
 import entity.User;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
-import util.QuestionType;
+import enums.QuestionType;
 
 import java.time.LocalDateTime;
 import java.util.*;

@@ -16,14 +16,15 @@ import java.util.UUID;
 @Table(name = "test")
 @ToString
 public class Test {
+
     @Id
     @UuidGenerator
     @Column(updatable = false, nullable = false, columnDefinition = "UUID")
     private UUID id;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @ToString.Exclude
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "created_by", nullable = false)
+    @ToString.Exclude
     private User createdBy;
 
     @Column(nullable = false)
@@ -32,12 +33,10 @@ public class Test {
     @Column(nullable = false)
     private String topic;
 
-    @OneToMany(fetch = FetchType.LAZY, mappedBy = "test", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "test", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     @ToString.Exclude
     private List<TestQuestion> questions = new ArrayList<>();
 
-    @Column(nullable = false, name = "time_limit_minutes")
+    @Column(name = "time_limit_minutes", nullable = false)
     private Integer timeLimitMinutes;
-
-
 }

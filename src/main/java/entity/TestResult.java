@@ -1,10 +1,7 @@
 package entity;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import org.hibernate.annotations.UuidGenerator;
 
 import java.time.LocalDateTime;
@@ -17,30 +14,29 @@ import java.util.UUID;
 @Entity
 @Table(name = "test_result")
 public class TestResult {
+
     @Id
     @UuidGenerator
     @Column(updatable = false, nullable = false)
     private UUID id;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "test_id")
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "test_id", nullable = false)
     private Test test;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    @Column(nullable = false, name = "completion_date")
+    @Column(name = "completion_date", nullable = false)
     private LocalDateTime completionDate;
 
-    @Column(nullable = false, name = "total_questions")
+    @Column(name = "total_questions", nullable = false)
     private int totalQuestions;
 
-    @Column(nullable = false, name = "correct_answers")
+    @Column(name = "correct_answers", nullable = false)
     private int correctAnswers;
 
     @Column(nullable = false)
     private int score;
-
-
 }

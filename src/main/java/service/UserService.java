@@ -5,11 +5,10 @@ import dto.Credentials;
 import entity.User;
 import lombok.RequiredArgsConstructor;
 import org.mindrot.jbcrypt.BCrypt;
-import util.Role;
+import enums.Role;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.UUID;
 
 @RequiredArgsConstructor
 public class UserService {

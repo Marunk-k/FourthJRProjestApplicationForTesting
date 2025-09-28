@@ -1,15 +1,12 @@
 package service;
 
 import dao.TestDao;
-import dao.TestResultDAO;
-import dao.UserDao;
 import entity.Test;
 import entity.TestQuestion;
-import entity.TestResult;
 import entity.User;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
-import util.QuestionType;
+import enums.QuestionType;
 
 import java.util.*;
 import java.util.stream.Collectors;

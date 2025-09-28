@@ -8,10 +8,10 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
 import org.mindrot.jbcrypt.BCrypt;
-import util.AuthResult;
+import dto.AuthResult;
 import util.CredentialsExtractor;
-import util.Role;
-import util.Status;
+import enums.Role;
+import enums.Status;
 
 import java.io.IOException;
 import java.util.Map;

@@ -1,16 +1,10 @@
 package entity;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import org.hibernate.annotations.GenericGenerator;
+import lombok.*;
 import org.hibernate.annotations.UuidGenerator;
-import util.Role;
+import enums.Role;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.UUID;
 
 @Data
@@ -20,6 +14,7 @@ import java.util.UUID;
 @Entity
 @Table(name = "app_user")
 public class User {
+
     @Id
     @UuidGenerator
     @Column(updatable = false, nullable = false, columnDefinition = "UUID")
@@ -32,10 +27,6 @@ public class User {
     private String password;
 
     @Enumerated(EnumType.STRING)
-    @Column(
-            nullable = false,
-            columnDefinition = "VARCHAR(10) CHECK (role IN ('ADMIN', 'USER'))"
-    )
+    @Column(nullable = false, columnDefinition = "VARCHAR(10) CHECK (role IN ('ADMIN', 'USER'))")
     private Role role;
-
 }

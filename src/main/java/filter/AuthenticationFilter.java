@@ -8,10 +8,11 @@ import jakarta.servlet.annotation.WebFilter;
 import jakarta.servlet.http.HttpFilter;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
+import util.WebConstants;
 
 import java.io.IOException;
 
-@WebFilter(urlPatterns = "/secure/*")
+@WebFilter(urlPatterns = WebConstants.URL_SECURE)
 public class AuthenticationFilter extends HttpFilter {
 
     @Override
@@ -19,10 +20,10 @@ public class AuthenticationFilter extends HttpFilter {
         HttpServletRequest request = (HttpServletRequest) req;
         HttpSession session = request.getSession();
 
-        if (session.getAttribute("user") != null) {
+        if (session.getAttribute(WebConstants.USER) != null) {
             chain.doFilter(req, res);
         } else {
-            req.getRequestDispatcher("/login").forward(request, res);
+            req.getRequestDispatcher(WebConstants.URL_LOGIN).forward(request, res);
         }
 
     }

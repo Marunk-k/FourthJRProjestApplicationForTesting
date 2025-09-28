@@ -4,7 +4,7 @@ import jakarta.servlet.annotation.WebInitParam;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import util.AuthResult;
+import dto.AuthResult;
 
 import java.io.IOException;
 

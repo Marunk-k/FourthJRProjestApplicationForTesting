@@ -6,8 +6,8 @@ import jakarta.servlet.http.HttpServletRequest;
 public class CredentialsExtractor {
 
     public Credentials extract(HttpServletRequest request) {
-        String login = request.getParameter("login");
-        String password = request.getParameter("password");
+        String login = request.getParameter(WebConstants.LOGIN);
+        String password = request.getParameter(WebConstants.PASSWORD);
 
         return Credentials.builder()
                 .login(login)
